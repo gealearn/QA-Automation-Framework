@@ -1,0 +1,98 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.dodo.qa'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // ---- Web UI testing ----
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.45.0'
+
+    // ---- API testing ----
+    testImplementation 'io.rest-assured:rest-assured:6.0.0'
+    testImplementation 'io.rest-assured:json-schema-validator:6.0.0'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+
+    // ---- BDD / Cucumber ----
+    testImplementation 'io.cucumber:cucumber-java:7.34.4'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.34.4'
+    testImplementation 'io.cucumber:cucumber-picocontainer:7.34.4'   // dependency injection antar step definition
+
+    // ---- JUnit 5 (assertions + runner engine) ----
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Classpath khusus untuk menjalankan Cucumber CLI lewat Gradle task
+configurations {
+    cucumberRuntime {
+        extendsFrom testImplementation
+    }
+}
+
+/**
+ * Factory untuk membuat Cucumber task.
+ * @param taskName  nama gradle task
+ * @param tag       cucumber tag expression yang dieksekusi (@api / @web)
+ * @param gluePath  package step definition + hooks yang dipakai
+ * @param features  folder feature file
+ * @param reportDir folder output report (HTML + JSON)
+ */
+def registerCucumberTask(String taskName, String tag, String gluePath, String features, String reportDir) {
+    return tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        description = "Menjalankan seluruh cucumber test dengan tag ${tag}"
+        dependsOn compileTestJava
+
+        mainClass = 'io.cucumber.core.cli.Main'
+        classpath = configurations.cucumberRuntime + sourceSets.test.output
+
+        doFirst {
+            mkdir layout.buildDirectory.dir(reportDir).get().asFile
+        }
+
+        args = [
+                '--plugin', 'pretty',
+                '--plugin', "html:${layout.buildDirectory.get()}/${reportDir}/index.html",
+                '--plugin', "json:${layout.buildDirectory.get()}/${reportDir}/cucumber.json",
+                '--glue', gluePath,
+                '--tags', tag,
+                features
+        ]
+    }
+}
+
+// ---- Task 1 : jalankan semua cucumber test bertag @api ----
+registerCucumberTask(
+        'cucumberApi',
+        '@api',
+        'api',
+        'src/test/resources/features/api',
+        'reports/cucumber/api'
+)
+
+// ---- Task 2 : jalankan semua cucumber test bertag @web ----
+registerCucumberTask(
+        'cucumberWeb',
+        '@web',
+        'web',
+        'src/test/resources/features/web',
+        'reports/cucumber/web'
+)

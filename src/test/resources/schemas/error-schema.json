@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "DummyAPI - Error Response",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "string",
+      "enum": [
+        "APP_ID_MISSING",
+        "APP_ID_NOT_EXIST",
+        "PARAMS_NOT_VALID",
+        "BODY_NOT_VALID",
+        "RESOURCE_NOT_FOUND",
+        "PATH_NOT_FOUND"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

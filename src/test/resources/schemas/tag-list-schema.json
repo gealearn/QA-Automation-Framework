@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "DummyAPI - Tag List",
+  "description": "Endpoint /tag hanya mengembalikan object berisi field 'data' (tanpa total/page/limit) dan isinya boleh null.",
+  "type": "object",
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": ["string", "null"]
+      }
+    }
+  }
+}

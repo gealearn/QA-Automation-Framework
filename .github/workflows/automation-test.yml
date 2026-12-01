@@ -1,0 +1,102 @@
+name: Automation Test
+
+# Requirement: workflow dapat dipicu secara manual dan otomatis setiap ada Pull Request
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Suite yang ingin dijalankan'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - api
+          - web
+  pull_request:
+    branches:
+      - main
+
+# Batalkan run lama pada branch yang sama supaya antrian CI tidak menumpuk
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Nilai sensitif diambil dari GitHub Secrets bila tersedia.
+  # ConfigReader memetakan api.app.id -> API_APP_ID, web.user.username -> WEB_USER_USERNAME, dst.
+  API_APP_ID: ${{ secrets.DUMMYAPI_APP_ID || '63a804408eb0cb069b57e43a' }}
+  WEB_USER_USERNAME: ${{ secrets.DEMOBLAZE_USERNAME || 'qa_dodo_fw_2026' }}
+  WEB_USER_PASSWORD: ${{ secrets.DEMOBLAZE_PASSWORD || 'Qa#2026Framework' }}
+
+jobs:
+  api-test:
+    name: API Test (@api)
+    # Pada Pull Request selalu jalan; pada manual trigger ikuti pilihan user
+    if: github.event_name == 'pull_request' || inputs.suite == 'all' || inputs.suite == 'api'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run API cucumber test
+        run: ./gradlew cucumberApi --no-daemon
+
+      - name: Upload cucumber report (API)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-api
+          path: build/reports/cucumber/api/
+          if-no-files-found: warn
+          retention-days: 14
+
+  web-test:
+    name: Web UI Test (@web)
+    if: github.event_name == 'pull_request' || inputs.suite == 'all' || inputs.suite == 'web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Runner ubuntu-latest sudah memuat Google Chrome.
+      # Driver-nya di-resolve otomatis oleh Selenium Manager, jadi tidak perlu
+      # mengunduh chromedriver secara manual. Versi dicetak untuk kebutuhan debug.
+      - name: Show Chrome version
+        run: google-chrome --version
+
+      - name: Run Web UI cucumber test (headless)
+        run: ./gradlew cucumberWeb --no-daemon
+        env:
+          WEB_HEADLESS: 'true'
+
+      - name: Upload cucumber report (Web)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-web
+          path: build/reports/cucumber/web/
+          if-no-files-found: warn
+          retention-days: 14

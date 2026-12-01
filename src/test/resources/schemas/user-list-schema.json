@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "DummyAPI - User List (paginated)",
+  "type": "object",
+  "required": ["data", "total", "page", "limit"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "firstName", "lastName", "picture"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "firstName": { "type": "string" },
+          "lastName": { "type": "string" },
+          "picture": { "type": "string" }
+        }
+      }
+    },
+    "total": { "type": "integer", "minimum": 0 },
+    "page": { "type": "integer", "minimum": 0 },
+    "limit": { "type": "integer", "minimum": 1 }
+  }
+}
