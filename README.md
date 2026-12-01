@@ -1,5 +1,7 @@
 # QA Automation Test Framework — Web UI & API
 
+[![Automation Test](https://github.com/gealearn/QA-Automation-Framework/actions/workflows/automation-test.yml/badge.svg)](https://github.com/gealearn/QA-Automation-Framework/actions/workflows/automation-test.yml)
+
 Automation test framework berbasis **BDD (Behavior-Driven Development)** yang menggabungkan
 pengujian **Web UI** dan **API** dalam satu repository. Seluruh test case ditulis dalam
 format **Gherkin** dan dieksekusi menggunakan **Cucumber**.
