@@ -370,6 +370,11 @@ Berkas: [`.github/workflows/automation-test.yml`](.github/workflows/automation-t
 1. **Manual** — `workflow_dispatch`, lengkap dengan pilihan suite (`all` / `api` / `web`)
    lewat dropdown di tab **Actions**.
 2. **Pull Request** — otomatis berjalan setiap ada PR ke branch `main`.
+3. **Push ke `main`** — agar badge status pada README selalu merefleksikan
+   kondisi `main` terkini.
+
+Pada push dan Pull Request kedua job selalu dijalankan; pilihan suite hanya
+berlaku untuk manual trigger.
 
 **Job yang dijalankan:**
 

@@ -16,6 +16,11 @@ on:
   pull_request:
     branches:
       - main
+  # Setiap commit yang masuk ke main ikut diuji, supaya badge status
+  # pada README selalu merefleksikan kondisi main terkini.
+  push:
+    branches:
+      - main
 
 # Batalkan run lama pada branch yang sama supaya antrian CI tidak menumpuk
 concurrency:
@@ -32,8 +37,9 @@ env:
 jobs:
   api-test:
     name: API Test (@api)
-    # Pada Pull Request selalu jalan; pada manual trigger ikuti pilihan user
-    if: github.event_name == 'pull_request' || inputs.suite == 'all' || inputs.suite == 'api'
+    # Pada push ke main dan Pull Request selalu jalan;
+    # hanya pada manual trigger yang mengikuti pilihan suite dari user.
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == 'all' || inputs.suite == 'api'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -64,7 +70,7 @@ jobs:
 
   web-test:
     name: Web UI Test (@web)
-    if: github.event_name == 'pull_request' || inputs.suite == 'all' || inputs.suite == 'web'
+    if: github.event_name != 'workflow_dispatch' || inputs.suite == 'all' || inputs.suite == 'web'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
