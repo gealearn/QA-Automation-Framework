@@ -9,15 +9,8 @@ import io.cucumber.java.Scenario;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Hook khusus skenario API.
- *
- * <p>Tanggung jawabnya dua:
- * <ol>
- *     <li>Melampirkan response terakhir ke Cucumber report ketika skenario gagal,
- *         supaya kegagalan bisa dianalisis tanpa menjalankan ulang test.</li>
- *     <li>Membersihkan user yang dibuat selama skenario (test data cleanup),
- *         agar test idempotent dan tidak menumpuk data di server publik.</li>
- * </ol>
+ * Hook skenario API: melampirkan response ke report ketika skenario gagal,
+ * lalu menghapus user yang dibuat selama skenario supaya test idempotent.
  */
 public class ApiHooks {
 

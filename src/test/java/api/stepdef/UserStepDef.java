@@ -11,8 +11,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Step definition untuk resource {@code /user} DummyAPI.
- * Hanya berisi "aksi"; seluruh assertion ada di {@link ResponseValidationStepDef}.
+ * Step definition untuk resource /user DummyAPI.
+ * Hanya berisi aksi; seluruh assertion ada di ResponseValidationStepDef.
  */
 public class UserStepDef {
 

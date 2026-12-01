@@ -1,11 +1,8 @@
 package api.model;
 
 /**
- * Payload untuk endpoint create / update user DummyAPI.
- *
- * <p>Field yang bernilai {@code null} tidak akan diserialisasi oleh
- * Rest Assured (Jackson), sehingga POJO yang sama bisa dipakai untuk
- * create (lengkap) maupun update (parsial).
+ * Payload create / update user. Field bernilai null tidak ikut diserialisasi
+ * Jackson, jadi POJO yang sama bisa dipakai untuk create maupun update parsial.
  */
 public class UserRequest {
 

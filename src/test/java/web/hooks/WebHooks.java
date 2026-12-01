@@ -8,11 +8,8 @@ import org.openqa.selenium.TakesScreenshot;
 import web.driver.DriverFactory;
 
 /**
- * Hook khusus skenario Web UI.
- *
- * <p>Browser dibuat baru di setiap skenario (bukan sekali untuk semua),
- * supaya tiap skenario berangkat dari session bersih: tidak ada sisa login
- * maupun sisa isi keranjang dari skenario sebelumnya.
+ * Hook skenario Web UI. Browser dibuat baru di setiap skenario supaya tidak
+ * ada sisa login maupun sisa isi keranjang dari skenario sebelumnya.
  */
 public class WebHooks {
 

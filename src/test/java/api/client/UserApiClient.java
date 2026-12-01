@@ -9,11 +9,8 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 
 /**
- * Client untuk resource {@code /user} pada DummyAPI.
- *
- * <p>Kelas ini hanya bertugas mengirim request dan mengembalikan
- * {@link Response} mentah. Seluruh assertion dilakukan di step definition,
- * sehingga client tetap reusable untuk skenario positif maupun negatif.
+ * Client untuk resource /user pada DummyAPI. Hanya mengirim request dan
+ * mengembalikan Response mentah; assertion-nya ada di step definition.
  */
 public class UserApiClient {
 

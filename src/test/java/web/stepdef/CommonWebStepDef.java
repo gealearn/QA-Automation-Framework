@@ -6,9 +6,7 @@ import org.junit.jupiter.api.Assertions;
 import web.context.WebContext;
 import web.pages.PageObjectManager;
 
-/**
- * Step yang dipakai lintas feature Web UI (navigasi awal dan assertion alert).
- */
+/** Step yang dipakai lintas feature Web UI (navigasi awal dan assertion alert). */
 public class CommonWebStepDef {
 
     private final PageObjectManager pages;

@@ -8,9 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import web.context.WebContext;
 import web.pages.PageObjectManager;
 
-/**
- * Step definition untuk fitur autentikasi Demoblaze (login, logout, sign up).
- */
+/** Step definition untuk fitur autentikasi Demoblaze (login, logout, sign up). */
 public class AuthenticationStepDef {
 
     private final PageObjectManager pages;

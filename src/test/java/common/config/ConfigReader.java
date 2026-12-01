@@ -5,17 +5,10 @@ import java.io.InputStream;
 import java.util.Properties;
 
 /**
- * Pembaca konfigurasi terpusat.
- *
- * <p>Urutan prioritas pengambilan nilai:
- * <ol>
- *     <li>System property  (contoh: -Dweb.headless=false)</li>
- *     <li>Environment variable (contoh: WEB_HEADLESS=false)</li>
- *     <li>File {@code src/test/resources/config.properties}</li>
- * </ol>
- *
- * <p>Dengan urutan ini, nilai sensitif seperti {@code api.app.id} bisa
- * di-inject dari GitHub Secrets tanpa mengubah kode sama sekali.
+ * Pembaca konfigurasi terpusat. Urutan prioritas: system property
+ * (-Dweb.headless=false), environment variable (WEB_HEADLESS=false), lalu
+ * config.properties. Dengan urutan ini nilai sensitif seperti api.app.id
+ * bisa di-inject dari GitHub Secrets tanpa mengubah kode.
  */
 public final class ConfigReader {
 
@@ -67,7 +60,7 @@ public final class ConfigReader {
         return Boolean.parseBoolean(get(key));
     }
 
-    /** {@code web.headless} -> {@code WEB_HEADLESS} */
+    /** web.headless -> WEB_HEADLESS */
     private static String toEnvName(String key) {
         return key.toUpperCase().replace('.', '_');
     }

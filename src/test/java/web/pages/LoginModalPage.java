@@ -2,9 +2,7 @@ package web.pages;
 
 import org.openqa.selenium.By;
 
-/**
- * Modal "Log in" pada Demoblaze.
- */
+/** Modal "Log in" pada Demoblaze. */
 public class LoginModalPage extends BasePage {
 
     private static final By MODAL = By.id("logInModal");

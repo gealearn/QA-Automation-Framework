@@ -8,10 +8,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Halaman katalog produk Demoblaze (index.html).
- *
- * <p>Daftar produk dimuat lewat AJAX ke dalam {@code #tbodyid}, sehingga
- * setiap pembacaan daftar produk selalu didahului explicit wait.
+ * Halaman katalog produk Demoblaze (index.html). Daftar produk dimuat lewat
+ * AJAX ke dalam #tbodyid, jadi setiap pembacaannya didahului explicit wait.
  */
 public class HomePage extends BasePage {
 
@@ -26,9 +24,8 @@ public class HomePage extends BasePage {
     }
 
     /**
-     * Memilih kategori pada sidebar.
-     * Memakai {@code By.linkText} karena kategori hanya dibedakan oleh teksnya
-     * (elemennya tidak punya id maupun class yang unik).
+     * Memilih kategori pada sidebar. Memakai By.linkText karena kategori hanya
+     * dibedakan oleh teksnya, tidak punya id maupun class yang unik.
      */
     public void selectCategory(String categoryName) {
         List<String> before = currentTitles();

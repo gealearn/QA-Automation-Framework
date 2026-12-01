@@ -2,17 +2,10 @@ package web.pages;
 
 /**
  * Factory terpusat untuk seluruh Page Object (Page Object Manager pattern).
- *
- * <p>Keuntungannya:
- * <ul>
- *     <li>Step definition tidak pernah memanggil {@code new SomePage(driver)} sendiri,
- *         sehingga pembuatan page object konsisten di satu tempat.</li>
- *     <li><i>Lazy initialization</i>: page object baru dibuat ketika benar-benar
- *         dipakai, jadi skenario yang hanya menyentuh login tidak ikut
- *         menginstansiasi halaman keranjang.</li>
- *     <li>Instance-nya di-inject PicoContainer per skenario, sehingga tidak ada
- *         page object basi yang masih memegang driver dari skenario sebelumnya.</li>
- * </ul>
+ * Step definition tidak pernah memanggil new SomePage(driver) sendiri, dan
+ * page object baru dibuat hanya ketika benar-benar dipakai (lazy). Instance-nya
+ * di-inject PicoContainer per skenario supaya tidak ada page object basi yang
+ * masih memegang driver dari skenario sebelumnya.
  */
 public class PageObjectManager {
 

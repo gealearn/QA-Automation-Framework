@@ -7,9 +7,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Halaman keranjang belanja Demoblaze (cart.html).
- */
+/** Halaman keranjang belanja Demoblaze (cart.html). */
 public class CartPage extends BasePage {
 
     private static final By CART_ROW = By.cssSelector("#tbodyid tr.success");

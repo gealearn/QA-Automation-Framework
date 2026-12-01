@@ -3,11 +3,9 @@ package web.pages;
 import org.openqa.selenium.By;
 
 /**
- * Komponen navbar yang muncul di semua halaman Demoblaze.
- *
- * <p>Strategi locator: seluruh elemen navbar punya id unik, jadi
- * {@code By.id} dipakai karena paling cepat dan paling tahan terhadap
- * perubahan layout/CSS.
+ * Navbar yang muncul di semua halaman Demoblaze. Seluruh elemennya punya id
+ * unik, jadi dipakai By.id karena paling cepat dan paling tahan terhadap
+ * perubahan layout atau CSS.
  */
 public class NavbarPage extends BasePage {
 
@@ -38,7 +36,7 @@ public class NavbarPage extends BasePage {
         click(LOGOUT_LINK);
     }
 
-    /** Contoh nilai: {@code "Welcome qa_dodo_fw_2026"}. */
+    /** Contoh nilai: "Welcome qa_dodo_fw_2026". */
     public String loggedInUserText() {
         return textOf(LOGGED_IN_USER);
     }

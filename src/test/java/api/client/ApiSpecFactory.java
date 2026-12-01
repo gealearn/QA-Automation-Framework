@@ -8,11 +8,8 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
 /**
- * Pusat pembuatan {@link RequestSpecification}.
- *
- * <p>Header {@code app-id} wajib dikirim pada setiap request DummyAPI.
- * Dipisah menjadi dua factory supaya skenario negatif (tanpa app-id)
- * tetap memakai konfigurasi base URI yang sama.
+ * Pusat pembuatan RequestSpecification. Dipisah jadi beberapa factory supaya
+ * skenario negatif (app-id kosong atau salah) tetap memakai base URI yang sama.
  */
 public final class ApiSpecFactory {
 

@@ -4,9 +4,7 @@ import api.client.TagApiClient;
 import api.context.ApiContext;
 import io.cucumber.java.en.When;
 
-/**
- * Step definition untuk resource {@code /tag} DummyAPI.
- */
+/** Step definition untuk resource /tag DummyAPI. */
 public class TagStepDef {
 
     private final ApiContext context;

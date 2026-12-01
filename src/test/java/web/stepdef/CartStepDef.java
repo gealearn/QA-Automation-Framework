@@ -9,9 +9,7 @@ import web.pages.PageObjectManager;
 
 import java.util.Map;
 
-/**
- * Step definition untuk keranjang belanja dan proses checkout Demoblaze.
- */
+/** Step definition untuk keranjang belanja dan proses checkout Demoblaze. */
 public class CartStepDef {
 
     private final PageObjectManager pages;

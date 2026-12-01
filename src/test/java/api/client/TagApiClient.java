@@ -4,9 +4,7 @@ import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;
 
-/**
- * Client untuk resource {@code /tag} pada DummyAPI.
- */
+/** Client untuk resource /tag pada DummyAPI. */
 public class TagApiClient {
 
     private static final String TAG_PATH = "/tag";

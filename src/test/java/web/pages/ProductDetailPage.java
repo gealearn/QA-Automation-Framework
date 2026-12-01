@@ -2,9 +2,7 @@ package web.pages;
 
 import org.openqa.selenium.By;
 
-/**
- * Halaman detail produk Demoblaze (prod.html).
- */
+/** Halaman detail produk Demoblaze (prod.html). */
 public class ProductDetailPage extends BasePage {
 
     private static final By PRODUCT_NAME = By.cssSelector("h2.name");
@@ -18,7 +16,7 @@ public class ProductDetailPage extends BasePage {
 
     /**
      * Mengembalikan harga bersih tanpa embel-embel.
-     * Teks aslinya berformat {@code "$360 *includes tax"}.
+     * Teks aslinya berformat "$360 *includes tax".
      */
     public String productPrice() {
         return textOf(PRODUCT_PRICE).split("\\*")[0].trim();

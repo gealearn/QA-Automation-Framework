@@ -6,11 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Wadah state yang dibagi antar step definition dalam satu skenario.
- *
- * <p>Instance-nya di-inject oleh PicoContainer (cucumber-picocontainer),
- * sehingga setiap skenario otomatis mendapat object baru dan tidak ada
- * kebocoran state antar skenario.
+ * State yang dibagi antar step definition API dalam satu skenario.
+ * Di-inject PicoContainer, jadi tiap skenario dapat object baru.
  */
 public class ApiContext {
 

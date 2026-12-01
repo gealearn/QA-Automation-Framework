@@ -9,9 +9,7 @@ import web.pages.PageObjectManager;
 
 import java.util.List;
 
-/**
- * Step definition untuk katalog dan detail produk Demoblaze.
- */
+/** Step definition untuk katalog dan detail produk Demoblaze. */
 public class ProductStepDef {
 
     private final PageObjectManager pages;

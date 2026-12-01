@@ -15,12 +15,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Induk seluruh Page Object.
- *
- * <p>Menyediakan interaksi dasar yang <b>selalu</b> memakai explicit wait,
- * sehingga tidak ada satu pun page object yang memanggil {@code findElement}
- * secara langsung tanpa menunggu elemen siap. Pola ini yang membuat test
- * stabil di Demoblaze, yang memuat produk lewat AJAX.
+ * Induk seluruh Page Object. Semua interaksi dasar di sini selalu memakai
+ * explicit wait, jadi tidak ada page object yang memanggil findElement
+ * tanpa menunggu elemennya siap. Ini yang bikin test stabil di Demoblaze,
+ * yang memuat produk lewat AJAX.
  */
 public abstract class BasePage {
 
@@ -34,16 +32,11 @@ public abstract class BasePage {
     }
 
     /**
-     * Membuka URL dengan retry terbatas.
-     *
-     * <p>Target pengujian adalah situs demo publik yang sesekali gagal diakses
-     * karena DNS tidak ter-resolve atau renderer Chrome menggantung. Kegagalan
-     * seperti ini murni gangguan jaringan, bukan cacat aplikasi, sehingga
-     * navigasi awal diulang beberapa kali sebelum skenario dinyatakan gagal.
-     *
-     * <p>Perlu dicatat: retry hanya dipasang pada pemanggilan {@code driver.get()},
-     * <b>tidak</b> pada assertion. Skenario yang gagal karena aplikasinya memang
-     * salah tetap gagal pada percobaan pertama.
+     * Membuka URL dengan retry terbatas. Situs demo publik sesekali gagal
+     * diakses karena DNS tidak ter-resolve atau renderer Chrome menggantung,
+     * dan itu gangguan jaringan, bukan cacat aplikasi. Retry hanya dipasang
+     * pada driver.get(), tidak pada assertion, jadi skenario yang gagal
+     * karena aplikasinya memang salah tetap gagal di percobaan pertama.
      */
     protected void navigateTo(String url) {
         int maxAttempts = ConfigReader.getInt("web.navigation.retry");

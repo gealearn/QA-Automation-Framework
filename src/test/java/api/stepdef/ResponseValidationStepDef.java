@@ -12,19 +12,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Kumpulan step validasi response yang dipakai ulang oleh seluruh feature API.
- * Dipisah dari step "aksi" supaya satu step validasi cukup ditulis sekali
- * dan bisa dipakai untuk resource apa pun.
- *
- * <p>Teknik validasi response yang didemokan di kelas ini:
- * <ul>
- *     <li>Status code</li>
- *     <li>Nilai field pada body (JsonPath)</li>
- *     <li>Struktur body lewat JSON Schema</li>
- *     <li>Response header</li>
- *     <li>Response time (SLA)</li>
- *     <li>Jumlah elemen dan atribut pada array</li>
- * </ul>
+ * Step validasi response yang dipakai ulang semua feature API: status code,
+ * field body lewat JsonPath, struktur body lewat JSON Schema, header,
+ * response time, serta jumlah elemen dan atribut pada array. Dipisah dari
+ * step aksi supaya cukup ditulis sekali untuk resource apa pun.
  */
 public class ResponseValidationStepDef {
 

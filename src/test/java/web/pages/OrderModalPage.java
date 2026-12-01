@@ -4,9 +4,7 @@ import org.openqa.selenium.By;
 
 import java.util.Map;
 
-/**
- * Modal "Place order" beserta dialog konfirmasi pembelian (sweet-alert).
- */
+/** Modal "Place order" beserta dialog konfirmasi pembelian (sweet-alert). */
 public class OrderModalPage extends BasePage {
 
     private static final By MODAL = By.id("orderModal");

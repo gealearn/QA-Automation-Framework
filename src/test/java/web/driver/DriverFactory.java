@@ -9,14 +9,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import java.time.Duration;
 
 /**
- * Pengelola siklus hidup {@link WebDriver}.
- *
- * <p>Driver disimpan dalam {@link ThreadLocal} supaya framework siap
- * dijalankan paralel tanpa dua skenario saling berebut browser.
- *
- * <p>Binary chromedriver di-resolve otomatis oleh <b>Selenium Manager</b>
- * (bawaan Selenium 4.6+), jadi tidak perlu dependency tambahan maupun
- * menaruh chromedriver secara manual - termasuk saat jalan di GitHub Actions.
+ * Pengelola siklus hidup WebDriver. Driver disimpan dalam ThreadLocal supaya
+ * aman dijalankan paralel. Binary chromedriver di-resolve otomatis oleh
+ * Selenium Manager (bawaan Selenium 4.6+), jadi tidak perlu menaruh
+ * chromedriver manual, termasuk saat jalan di GitHub Actions.
  */
 public final class DriverFactory {
 

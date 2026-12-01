@@ -7,11 +7,8 @@ import org.junit.platform.suite.api.SelectClasspathResource;
 import org.junit.platform.suite.api.Suite;
 
 /**
- * Runner JUnit 5 untuk seluruh feature API.
- *
- * <p>Runner ini disediakan agar skenario bisa dijalankan langsung dari IDE
- * (tombol Run di IntelliJ). Untuk eksekusi resmi lewat terminal maupun CI,
- * gunakan gradle task <b>{@code ./gradlew cucumberApi}</b>.
+ * Runner JUnit 5 untuk feature API, dipakai saat menjalankan test dari IDE.
+ * Eksekusi resmi lewat terminal maupun CI memakai ./gradlew cucumberApi.
  */
 @Suite
 @IncludeEngines("cucumber")
